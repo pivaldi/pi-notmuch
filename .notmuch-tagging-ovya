@@ -16,6 +16,7 @@
 +stanley +ovya.fr -- (from:"/.* snahon@/" OR to:"/.* snahon@/")
 
 -inbox +redmine +ovya.fr -- XMailer:Redmine
+-inbox +forgejo +ovya.fr -- from:forgejo@ovya.fr
 -inbox +ovya.fr +cpro -- XRedmineProject:cpro
 -inbox +ovya.fr +csite -- XRedmineProject:rcv_site
 -inbox +ovya.fr +admin +archived -- (to:"/.* admin@.*/" OR to:"/.* adminsys@.*/" OR ListID:admin.ovya.fr)

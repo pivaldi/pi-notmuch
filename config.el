@@ -95,6 +95,11 @@
                      :sort-order newest-first
                      :search-type tree
                      :key ,(kbd "r"))
+                   ( :name "Forgejo"
+                           :query "tag:forgejo"
+                           :sort-order newest-first
+                           :search-type tree
+                           :key ,(kbd "f"))
                    ( :name "Admin"
                            :query "tag:admin"
                            :sort-order newest-first
