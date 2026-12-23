@@ -11,17 +11,17 @@
    pi-notmuch-saved-searches
    `(
      ( :name "Inbox"
-             :query "tag:inbox and not delete and not deleted"
+             :query "tag:inbox and not tag:delete and not tag:deleted"
              :sort-order newest-first
              :search-type tree
              :key ,(kbd "i"))
      ( :name "Unread Inbox"
-             :query "tag:unread and tag:inbox and not delete and not deleted"
+             :query "tag:unread and tag:inbox and not tag:delete and not tag:deleted"
              :sort-order newest-first
              :search-type tree
              :key ,(kbd "u"))
      ( :name "Unread"
-             :query "tag:unread and not delete and not deleted"
+             :query "tag:unread and not tag:delete and not tag:deleted"
              :sort-order newest-first
              :search-type tree
              :key ,(kbd "U"))
@@ -31,24 +31,24 @@
              :search-type tree
              :key ,(kbd "a"))
      ( :name "Archived"
-             :query "tag:archived and not delete and not deleted"
+             :query "tag:archived and not tag:delete and not tag:deleted"
              :sort-order newest-first
              :search-type tree
              :key ,(kbd "A"))
      ( :name "Important"
-             :query "tag:important and not delete and not deleted"
+             :query "tag:important and not tag:delete and not tag:deleted"
              :sort-order newest-first
              :search-type tree
              :key ,(kbd "I"))
      ( :name "Starred"
-             :query "tag:flagged and not delete and not deleted"
+             :query "tag:flagged and not tag:delete and not tag:deleted"
              :sort-order newest-first
              :search-type tree
              :key ,(kbd "s"))
      ))
 
   (notmuch-multi-accounts-saved-searches-set
-   `((:account (:name "IVALDI.ME" :query "'folder:\"/ivaldi.me*/\"' AND NOT tag:list and not delete and not deleted"
+   `((:account (:name "IVALDI.ME" :query "'folder:\"/ivaldi.me*/\"' AND NOT tag:list and not tag:delete and not tag:deleted"
                 :key-prefix "i"
                 :get-command "${HOME}/bin/mail-fetch-pivaldi.sh" ; comes from multiple sources
                 :address-term "to:@ivaldi.me"  ; scopes the candidate search
@@ -61,7 +61,7 @@
                             :search-type tree
                             :key ,(kbd "x")
                             ))))
-     (:account (:name "PIPRIM" :query "tag:piprim AND NOT tag:list AND NOT delete AND NOT deleted"
+     (:account (:name "PIPRIM" :query "tag:piprim AND NOT tag:list AND NOT tag:delete AND NOT tag:deleted"
                 :key-prefix "i"
                 :get-command "${HOME}/bin/mail-fetch-piprim.sh" ; comes from multiple sources
                 )
@@ -78,7 +78,7 @@
                                      :search-type tree
                                      :key ,(kbd "c")
                                      ))))
-     (:account (:name "OVYA.FR" :query "tag:ovya.fr and not delete and not deleted"
+     (:account (:name "OVYA.FR" :query "tag:ovya.fr and not tag:delete and not tag:deleted"
                 :key-prefix "o"
                 :get-command "mbsync --config \"${HOME}/.isyncrc\" --debug-driver ovya.fr"
                 :address-term "to:@ovya.fr"  ; scopes the candidate search
