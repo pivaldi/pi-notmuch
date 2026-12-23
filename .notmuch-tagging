@@ -32,4 +32,4 @@
 
 
 ## Specific Spam Management
--unread -inbox -important -archive +spam +expire -- tag:new AND ('XSender:"/@xxxxxxxx.com/"' OR 'from:"/.*selection-comenregions.fr.*|.*executivevisionary.com.*|.*weassmbltek.com.*|.*alharajalbahri.com.*/"')
+-unread -inbox -important -archived +spam +expire -- tag:new AND from:"/[@.](selection-comenregions\.fr|executivevisionary\.com|weassmbltek\.com|alharajalbahri\.com)([> ]|$)/"

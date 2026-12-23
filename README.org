@@ -36,8 +36,13 @@ The script [[install.sh]] does this :
   the ~$PATH~ environment variable.
   - [[notmuch-tag-do.sh]] : Tags all new mails
   - [[notmuch-tag-move.sh]] : move local mails to the related directories
-    depending of tags values. For example, mail tagged "delete" will be removed.
+    depending of tags values. For example, mail tagged "delete" will be moved
+    to the trash. Nothing is erased locally, the mail server empties the trash.
   - [[notmuch-notify.sh]] : notify with desktop popup when new mails are imported.
+
+* Testing
+Run [[test-sync.sh]] after changing the tagging rules or the scripts
+[[notmuch-tag-do.sh]] and [[notmuch-tag-move.sh]]. It uses a throwaway maildir.
 
 * Prerequisites
 - Use Doom Emacs and the module

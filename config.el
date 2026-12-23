@@ -140,7 +140,8 @@
                                       ("ovya.fr" (notmuch-apply-face tag 'notmuch-tag-added) "OVYA")
                                       ("list" (notmuch-apply-face tag 'notmuch-tag-added) "L")))
         ;; Don't want to reply to myself ;)
-        message-dont-reply-to-names "\\(\\(pivaldi\\|pi\\|p[0-9]{2}\\)@\\(ovya.fr\\|ivaldi.me\\)|bzgemacsfr.le.*@passmail.net\\)")
+        ;; Notmuch matches the whole recipient, "Name <address>" or "address".
+        message-dont-reply-to-names "\\(?:\\`\\|[ <]\\)\\(?:\\(?:pivaldi\\|pi\\|p[0-9]\\{2\\}\\)@\\(?:ovya\\.fr\\|ivaldi\\.me\\)\\|pi@piprime?\\.fr\\|piprim@pm\\.me\\|bzgemacsfr\\.le[^@]*@passmail\\.net\\)>?\\'")
 
   ;; Determines the Fcc Header which says where to save outgoing mail.
   ;; An alist: the folder is chosen based on the From address of
