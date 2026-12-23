@@ -6,6 +6,9 @@
 -unread -inbox -delete -archived +deleted +ovya.fr -- (NOT tag:deleted) AND folder:"ovya.fr/trash"
 -inbox +sent +ovya.fr -- folder:"ovya.fr/sent"
 +archived +ovya.fr -- folder:"ovya.fr/all" AND (NOT tag:unread) AND (NOT tag:inbox) AND (NOT tag:sent) AND (NOT folder:"ovya.fr/trash") AND (NOT tag:spam)
+## Unread mails of "all" are not archived but must belong to the account.
+## delete/expire are skipped: notmuch-tag-move.sh erases the old ovya.fr mails having these tags.
++ovya.fr -- folder:"ovya.fr/all" AND tag:unread AND NOT (tag:spam OR tag:delete OR tag:deleted OR tag:expire)
 ## Only on new messages, so a manual unread/unflag is not undone at the next sync.
 -unread -- tag:new AND (folder:"ovya.fr/spam" OR folder:"ovya.fr/sent")
 +flagged +ovya.fr -- tag:new AND folder:"ovya.fr/starred"

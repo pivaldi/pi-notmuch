@@ -9,6 +9,9 @@
    mml-secure-openpgp-sign-with-sender t
    notmuch-saved-searches nil
    pi-notmuch-saved-searches
+   ;; The unread searches are unthreaded because the tree view silently omits
+   ;; the messages it can not reach from the root of their thread (reply loops),
+   ;; whereas they are counted in the hello screen.
    `(
      ( :name "Inbox"
              :query "tag:inbox and not tag:delete and not tag:deleted"
@@ -18,12 +21,12 @@
      ( :name "Unread Inbox"
              :query "tag:unread and tag:inbox and not tag:delete and not tag:deleted"
              :sort-order newest-first
-             :search-type tree
+             :search-type unthreaded
              :key ,(kbd "u"))
      ( :name "Unread"
              :query "tag:unread and not tag:delete and not tag:deleted"
              :sort-order newest-first
-             :search-type tree
+             :search-type unthreaded
              :key ,(kbd "U"))
      ( :name "All"
              :query "*"
